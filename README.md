@@ -1,35 +1,32 @@
-# بذرة سيناء | Sinai Seeds storefront (design concept)
+# Sinai Seeds (سينا سيدز): display-only site
 
-A mobile-first Arabic (RTL) online store concept for a seeds company, built as one of several design options to show a client.
-The visual language (app-like storefront: sticky header, hero banner with a call to action, pill search, rounded category tiles,
-two-column product cards with a cart button, floating bottom navigation, bottom-sheet cart and product details) follows a
-storefront design the owner liked. Name, brand colours (deep green and orange), products and artwork are original.
+A static, Arabic (RTL) showcase site for Sinai Seeds, a company that imports and distributes hybrid vegetable and fruit seeds in Egypt, in partnership with a Russian hybridization company.
 
-## What is inside
-| File | Purpose |
-| --- | --- |
-| `index.html` | Page structure: header, hero, search, categories, product grid, bottom nav, cart and product sheets |
-| `style.css` | Styling. CSS variables at the top control the palette. Responsive: 2 columns on phones, 3 on tablets, 4 on desktop |
-| `app.js` | Product data, SVG artwork, category filter, search, cart (saved in the browser), WhatsApp checkout |
+**Display only.** There is no cart, no ordering and no order-by-WhatsApp. Contact details (phone, email, address, Facebook page) show as plain information.
 
-## Features
-- Home, categories, cart and orders views, with a bottom navigation bar
-- Live search and category filter
-- Product sheet with pack-size choice, and a cart sheet with quantity controls and a running total
-- Cart and the order list are saved in the browser (`localStorage`). No server and no database
-- Checkout opens WhatsApp with the order text filled in
-- Product art is drawn in SVG, so there are no external images or fonts to load
+Live: https://sinai-seeds-store.mo2868417.workers.dev/
 
-## Edit it
-- Products and categories: the `P` and `CATS` arrays in `app.js`. Prices are sample prices.
-- WhatsApp number: the `WA` constant at the top of `app.js` (currently a placeholder `201000000000`, replace before going live).
-- Colours: `:root` in `style.css`.
+## What is on the site
+- Home: hero, 14-variety catalog tiles, stats (35 years, 10,000 farmers and distributors, 14 varieties), about summary, slogan.
+- About: company text, mission, vision, strategic goals, why choose us, partnership since 2020, FAQ.
+- CEO message (م. علي فايد, chairman).
+- Varieties: 14 hybrids in 3 categories (vegetables, fruits: melon and watermelon, rootstock), each with a detail page (description, selling points, technical specs where the source has them, photo gallery).
+- Photo gallery with category filter and lightbox, videos list (links to the company Facebook page), variety guide, contact info.
 
-## Run locally
-Open `index.html`, or run `python3 -m http.server` in this folder.
+## Files
+- `index.html`, `style.css`, `app.js`: the site (plain HTML/CSS/JS, hash routing, no build step).
+- `data.js`: the 14 varieties (names, categories, descriptions, selling points, technical specs, image file names).
+- `img/`: product photos (compressed JPEG, max 800px) and logo. Hosted with the deployed site; see the note below.
+
+## Content source
+Text and images come from the company's own website (https://www.sinai-seeds.com: product data and photos) and from a text-only content draft that covers about, CEO message, FAQ, contact and the 14th variety (Hotera pepper). The visual design is new and does not reuse any earlier look.
+- The tomato "Roua" variety is listed as "fruits" in the original data. It is shown under vegetables here because it is a tomato.
+
+## Rights
+Images and text belong to Sinai Seeds. They are used here for a design demo only.
 
 ## Deploy
-Static site. Deployed on Cloudflare Workers static assets, see the live link in the repo description.
+Static files on Cloudflare Workers (static assets). No server code, no secrets in this repo.
 
-## Status
-Design concept for client review. Not connected to a real catalogue, payments or stock.
+## Note on images
+The GitHub web editor cannot upload binary files, so `img/` is not in this repo yet. To run locally, copy `img/` from the live site (paths are in `data.js`) next to `index.html`.
