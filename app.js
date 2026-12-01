@@ -1,82 +1,97 @@
-const WA='201000000000'; // رقم واتساب العميل: يتبدّل قبل التسليم النهائي
-const A={
-tomato:'<circle cx="50" cy="56" r="30" fill="#e0452f"/><ellipse cx="42" cy="46" rx="8" ry="5" fill="#fff" opacity=".25"/><path d="M50 28l-8 6 8-2 8 2zM50 26v-8" stroke="#2f8a3e" stroke-width="5" fill="#2f8a3e"/>',
-cucumber:'<rect x="18" y="38" width="64" height="24" rx="12" fill="#3f9a45" transform="rotate(-25 50 50)"/><g stroke="#8fd08a" stroke-width="2" transform="rotate(-25 50 50)"><path d="M32 44v12M44 42v16M56 42v16M68 44v12"/></g>',
-pepper:'<path d="M36 30c-12 4-14 40-4 56 6 8 16-6 18-18 2-14 0-34-14-38z" fill="#e8892b"/><path d="M40 28c4-4 10-4 14 0l-2-10h-6z" fill="#2f8a3e"/><ellipse cx="38" cy="54" rx="3" ry="14" fill="#fff" opacity=".25"/>',
-eggplant:'<path d="M60 26c16 6 18 30 6 50-8 12-26 14-28-2-2-16 10-30 22-48z" fill="#6a2e87"/><path d="M60 26c-6-6-14-4-16 2 6 0 10 2 12 6z" fill="#2f8a3e"/><ellipse cx="50" cy="60" rx="4" ry="14" fill="#fff" opacity=".2" transform="rotate(20 50 60)"/>',
-watermelon:'<path d="M12 44a38 38 0 0076 0z" fill="#2f8a3e"/><path d="M18 44a32 32 0 0064 0z" fill="#e8454f"/><g fill="#222"><ellipse cx="36" cy="54" rx="2" ry="3.5"/><ellipse cx="50" cy="60" rx="2" ry="3.5"/><ellipse cx="64" cy="54" rx="2" ry="3.5"/></g>',
-corn:'<path d="M50 14c14 8 18 30 12 52-2 8-22 8-24 0-6-22-2-44 12-52z" fill="#f2c230"/><g fill="#d89e10"><circle cx="44" cy="34" r="3"/><circle cx="56" cy="34" r="3"/><circle cx="42" cy="48" r="3"/><circle cx="50" cy="48" r="3"/><circle cx="58" cy="48" r="3"/><circle cx="44" cy="62" r="3"/><circle cx="56" cy="62" r="3"/></g><path d="M50 90C30 80 28 56 38 52c-2 16 4 28 12 38zM50 90c20-10 22-34 12-38 2 16-4 28-12 38z" fill="#4aa850"/>',
-wheat:'<path d="M50 90V32" stroke="#c9961f" stroke-width="4"/><g fill="#e6b53a"><ellipse cx="42" cy="30" rx="5" ry="9" transform="rotate(-25 42 30)"/><ellipse cx="58" cy="30" rx="5" ry="9" transform="rotate(25 58 30)"/><ellipse cx="41" cy="46" rx="5" ry="9" transform="rotate(-25 41 46)"/><ellipse cx="59" cy="46" rx="5" ry="9" transform="rotate(25 59 46)"/><ellipse cx="41" cy="62" rx="5" ry="9" transform="rotate(-25 41 62)"/><ellipse cx="59" cy="62" rx="5" ry="9" transform="rotate(25 59 62)"/><ellipse cx="50" cy="18" rx="5" ry="10"/></g>',
-onion:'<path d="M50 20c4 10 28 16 28 40a28 24 0 01-56 0c0-24 24-30 28-40z" fill="#b5547a"/><path d="M50 24c-8 14-10 40-6 56M50 24c8 14 10 40 6 56" stroke="#d98aa9" stroke-width="2" fill="none"/><path d="M50 22v-10" stroke="#6ab04c" stroke-width="5"/>',
-carrot:'<path d="M70 22c6 6 4 14-2 20L34 84c-4 6-10 2-8-4l14-40c4-12 20-20 30-18z" fill="#ee7d22"/><path d="M60 24l12-12M66 30l16-8M56 20l2-14" stroke="#3f9a45" stroke-width="5" fill="none"/>',
-lettuce:'<circle cx="50" cy="52" r="32" fill="#5cb85c"/><path d="M50 84C30 60 36 36 50 22c14 14 20 38 0 62zM22 56c12-4 20-2 28 10M78 56c-12-4-20-2-28 10" stroke="#a9e5a0" stroke-width="3" fill="none"/>',
-melon:'<circle cx="50" cy="54" r="32" fill="#e8d36a"/><g stroke="#c4ad3a" stroke-width="2" fill="none"><path d="M50 22c-14 12-14 52 0 64M50 22c14 12 14 52 0 64M20 44h60M20 66h60"/></g>',
-mint:'<path d="M50 90V40" stroke="#2f8a3e" stroke-width="4"/><g fill="#4aa850"><ellipse cx="38" cy="38" rx="14" ry="8" transform="rotate(-30 38 38)"/><ellipse cx="62" cy="38" rx="14" ry="8" transform="rotate(30 62 38)"/><ellipse cx="38" cy="60" rx="14" ry="8" transform="rotate(-30 38 60)"/><ellipse cx="62" cy="60" rx="14" ry="8" transform="rotate(30 62 60)"/><ellipse cx="50" cy="24" rx="8" ry="14"/></g>',
-clover:'<path d="M50 90V54" stroke="#2f8a3e" stroke-width="4"/><g fill="#6bbf5a"><circle cx="38" cy="42" r="14"/><circle cx="62" cy="42" r="14"/><circle cx="50" cy="26" r="14"/><circle cx="50" cy="48" r="12" fill="#4aa850"/></g>'};
-const art=t=>`<svg viewBox="0 0 100 100">${A[t]}</svg>`;
-const CATS=[
- {id:'all',n:'جميع الأصناف',i:null},
- {id:'veg',n:'بذور خضار',i:'tomato',bg:'#fdeae6'},
- {id:'fruit',n:'فاكهة وبطيخ',i:'watermelon',bg:'#fde9ec'},
- {id:'field',n:'محاصيل حقلية',i:'wheat',bg:'#fbf1d4'},
- {id:'herb',n:'أعشاب وأعلاف',i:'mint',bg:'#e3f4df'}];
-const P=[
- {id:1,n:'طماطم صنف سيناء ٢٠٢٥',c:'veg',i:'tomato',bg:'#fdeae6',p:[{s:'١٠ جم',v:60},{s:'٥٠ جم',v:260},{s:'٢٥٠ جم',v:1150}],t:'هجين مقاوم للحرارة، ثمار كبيرة متماسكة. مناسب للصوبات والأرض المكشوفة.',inf:['٦٥-٧٥ يوم','حرارة عالية']},
- {id:2,n:'خيار بلدي هجين',c:'veg',i:'cucumber',bg:'#e4f4e2',p:[{s:'١٠ جم',v:55},{s:'٥٠ جم',v:240}],t:'خيار طويل أخضر غامق، محصول مبكر ومنتظم، مناسب للأنفاق والصوب.',inf:['٤٥-٥٥ يوم','صوب وأنفاق']},
- {id:3,n:'فلفل رومي حلو',c:'veg',i:'pepper',bg:'#fdf0df',p:[{s:'١٠ جم',v:70},{s:'٥٠ جم',v:310}],t:'ثمار مكعبة سميكة اللحم، لون أحمر زاهي عند النضج، تحمّل جيد للملوحة.',inf:['٧٠-٨٠ يوم','تحمل ملوحة']},
- {id:4,n:'باذنجان أسود طويل',c:'veg',i:'eggplant',bg:'#efe5f5',p:[{s:'١٠ جم',v:45},{s:'٥٠ جم',v:200}],t:'ثمار لامعة بدون أشواك، إنتاج غزير على مدار الموسم.',inf:['٧٠ يوم','أرض مكشوفة']},
- {id:5,n:'بطيخ جيزة بدون بذور تقريبًا',c:'fruit',i:'watermelon',bg:'#fde9ec',p:[{s:'٥٠ جم',v:150},{s:'٥٠٠ جم',v:1300}],t:'ثمار مستديرة حلوة (بريكس عالي)، لب أحمر مقرمش، تتحمل الشحن.',inf:['٨٠-٩٠ يوم','تربة رملية']},
- {id:6,n:'كانتلوب عسلي',c:'fruit',i:'melon',bg:'#faf3cf',p:[{s:'١٠ جم',v:95},{s:'١٠٠ جم',v:800}],t:'رائحة قوية وحلاوة عالية، قشرة شبكية، مناسب للتصدير المحلي.',inf:['٧٥ يوم','ري بالتنقيط']},
- {id:7,n:'ذرة شامية صفراء',c:'field',i:'corn',bg:'#fcf3cf',p:[{s:'١ كجم',v:90},{s:'٥ كجم',v:410},{s:'٢٥ كجم',v:1900}],t:'هجين عالي المحصول، ساق قوية تقاوم الرقاد، حبوب عميقة صفراء.',inf:['١١٠ يوم','أرض مكشوفة']},
- {id:8,n:'قمح مبكر مقاوم للصدأ',c:'field',i:'wheat',bg:'#fbf1d4',p:[{s:'١٠ كجم',v:380},{s:'٥٠ كجم',v:1800}],t:'تقاوي معتمدة، تتحمل الجفاف وتناسب الأراضي الصحراوية الجديدة.',inf:['١٣٠ يوم','أراضي جديدة']},
- {id:9,n:'بصل أحمر جيزة',c:'field',i:'onion',bg:'#f7e4ec',p:[{s:'١٠٠ جم',v:120},{s:'١ كجم',v:1050}],t:'أبصال متوسطة الحجم، قابلة للتخزين، لون أحمر موحّد.',inf:['١٢٠ يوم','تخزين طويل']},
- {id:10,n:'جزر أحمر طويل',c:'veg',i:'carrot',bg:'#fdeedd',p:[{s:'١٠٠ جم',v:60},{s:'٥٠٠ جم',v:270}],t:'جذور مستقيمة حلوة، لون برتقالي غامق، مناسبة للتربة الخفيفة.',inf:['٩٠ يوم','تربة خفيفة']},
- {id:11,n:'خس رومي أخضر',c:'veg',i:'lettuce',bg:'#e5f5e2',p:[{s:'٢٥ جم',v:35},{s:'١٠٠ جم',v:120}],t:'رؤوس مقرمشة سريعة النمو، تتحمل البرودة الخفيفة.',inf:['٥٠ يوم','موسم شتوي']},
- {id:12,n:'نعناع وريحان أعشاب',c:'herb',i:'mint',bg:'#e3f4df',p:[{s:'٥ جم',v:25},{s:'٥٠ جم',v:190}],t:'أعشاب عطرية سهلة الزراعة، تصلح للمزارع الصغيرة وللمنزل.',inf:['٣٠-٤٥ يوم','سهل']},
- {id:13,n:'برسيم حجازي',c:'herb',i:'clover',bg:'#e4f4de',p:[{s:'٥ كجم',v:340},{s:'٢٥ كجم',v:1600}],t:'علف أخضر عالي البروتين، قطع متعدد، يتحمل الملوحة المتوسطة.',inf:['٤٥ يوم للقطعة','متعدد القطع']}
-];
-const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
-const fmt=n=>n.toLocaleString('ar-EG')+' ج.م';
-let cart=JSON.parse(localStorage.getItem('sc')||'[]'),cat='all',query='';
-const save=()=>{localStorage.setItem('sc',JSON.stringify(cart));renderCartBadge()};
-function catHTML(){return CATS.map(c=>c.i?`<div class="cat ${c.id===cat?'on':''}" data-c="${c.id}"><div class="t" style="background:${c.bg}">${art(c.i)}</div>${c.n}</div>`:`<div class="cat ${c.id===cat?'on':''}" data-c="all"><div class="t all"><svg viewBox="0 0 24 24" style="stroke:none;fill:#1c7a4a;width:34px;height:34px"><rect x="3" y="3" width="8" height="8" rx="2"/><rect x="13" y="3" width="8" height="8" rx="2"/><rect x="3" y="13" width="8" height="8" rx="2"/><rect x="13" y="13" width="8" height="8" rx="2"/></svg></div>${c.n}</div>`).join('')}
-function card(p,k){return `<article class="p" data-id="${p.id}" style="animation-delay:${k*40}ms"><div class="im" style="background:${p.bg}">${art(p.i)}<span class="bd">${CATS.find(c=>c.id===p.c).n}</span></div><h3>${p.n}</h3><small>ابتداءً من ${p.p[0].s}</small><div class="ft"><span class="price">${fmt(p.p[0].v)}</span><button class="add" data-add="${p.id}" aria-label="أضف للسلة"><svg viewBox="0 0 24 24"><path d="M3 4h2l2.4 11h10.2L20 7H6.2"/><path d="M12 8v4M10 10h4"/><circle cx="9" cy="19" r="1.4"/><circle cx="17" cy="19" r="1.4"/></svg></button></div></article>`}
-function render(){
- $('#catsRow').innerHTML=catHTML();$('#catsRow2').innerHTML=catHTML();
- $('#featured').innerHTML=P.slice(0,6).map(card).join('');
- const l=P.filter(p=>(cat==='all'||p.c===cat)&&(!query||(p.n+p.t).includes(query)));
- $('#list').innerHTML=l.map(card).join('');$('#empty').hidden=l.length>0;
- $('#catTitle').textContent=CATS.find(c=>c.id===cat).n;$('#catCnt').textContent=l.length+' منتج متاح';
+(function(){
+var P=window.PRODUCTS,app=document.getElementById('app'),nav=document.getElementById('nav'),burger=document.getElementById('burger');
+var CATS=['خضروات','فواكه','جذر التطعيم'];
+var CNAME={'خضروات':'خضروات','فواكه':'فواكه (شمام وبطيخ)','جذر التطعيم':'جذور التطعيم'};
+var FB='https://www.facebook.com/Sinai.seeds/';
+function esc(s){return String(s).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
+function im(p,n){return 'img/p/'+(n==null?p.imgs[0]:p.imgs[n])}
+function ar(n){return String(n).replace(/\d/g,function(d){return '٠١٢٣٤٥٦٧٨٩'[d]})}
+function card(p){return '<a class="pk" data-t="'+p.type+'" href="#/product/'+p.id+'"><div class="band"><span>'+esc(p.type)+'</span><span>رقم '+ar(p.no)+'</span></div><div class="ph"><img loading="lazy" src="'+im(p)+'" alt="'+esc(p.name)+'"></div><div class="bd"><h3>'+esc(p.name)+'</h3><p>'+esc(p.points[0]||'')+'</p><span class="more">شوف المواصفات ←</span></div></a>'}
+function head(t,sub){return '<section class="phead"><div class="wrap"><span class="eyebrow">سينا سيدز</span><h1>'+t+'</h1>'+(sub?'<p class="lead">'+sub+'</p>':'')+'</div></section>'}
+var byName=function(n){return P.filter(function(p){return p.name===n})[0]};
+var R={};
+R.home=function(){
+ var a=byName('شمام كهرمان'),b=byName('طماطم سلِك يورو'),c=byName('بطيخ النمس الملكي');
+ var names=P.map(function(p){return '<span>'+esc(p.name)+'</span>'}).join('');
+ var tl={'شمام كهرمان':'جودة تصدير ونكهة مميزة','كنتلوب برنسينا':'اختيار المزارع الأول وطعم لا يُقاوم','طماطم سلِك يورو':'إنتاج غزير ولون أحمر متألق','طماطم فخامة':'صلابة عالية وإنتاج قياسي','فلفل نينجا الحار':'نمو قوي وطعم حار جداً','بطيخ النمس الملكي':'صنف ملكي وجودة فاخرة'};
+ var feat=Object.keys(tl).map(function(n){var p=byName(n);return '<a class="pk" data-t="'+p.type+'" href="#/product/'+p.id+'"><div class="band"><span>'+esc(p.type)+'</span><span>رقم '+ar(p.no)+'</span></div><div class="ph"><img loading="lazy" src="'+im(p)+'" alt="'+esc(p.name)+'"></div><div class="bd"><h3>'+esc(p.name)+'</h3><p>'+tl[n]+'</p><span class="more">شوف المواصفات ←</span></div></a>'}).join('');
+ var tiles=CATS.map(function(k){var l=P.filter(function(p){return p.type===k});return '<a class="tile rv" href="#/products/'+encodeURIComponent(k)+'"><img loading="lazy" src="'+im(l[0])+'" alt=""><div><h3>'+CNAME[k]+'</h3><small>'+ar(l.length)+' '+(l.length>2?'أصناف':l.length==1?'صنف':'صنفين')+'</small></div></a>'}).join('');
+ return '<section class="hero"><div class="sunmark"></div><div class="wrap"><div><span class="badge">الشركة الروسية للتهجين · وكيل حصري في مصر</span><h1>بذور هجين تعطيك <em>إنتاج أعلى</em> وفلوس أكتر</h1><p>أصناف طماطم وشمام وبطيخ وفلفل وخيار وباذنجان، مختارة تناسب الأرض المصرية، ومعاها دعم فني للمزارع والموزّع.</p><div class="cta"><a class="btn" href="#/products">شوف الأصناف</a><a class="btn line" href="#/about">عن سينا سيدز</a></div></div><div class="stack"><a class="card c1" href="#/product/'+a.id+'"><img src="'+im(a)+'" alt="'+esc(a.name)+'"><span>'+esc(a.name)+'</span></a><a class="card c2" href="#/product/'+b.id+'"><img src="'+im(b)+'" alt="'+esc(b.name)+'"><span>'+esc(b.name)+'</span></a><a class="card c3" href="#/product/'+c.id+'"><img src="'+im(c)+'" alt="'+esc(c.name)+'"><span>'+esc(c.name)+'</span></a></div></div></section>'
+ +'<div class="marquee" aria-hidden="true"><div>'+names+names+'</div></div>'
+ +'<section class="sec"><div class="wrap"><div class="stats rv"><div class="stat"><b>+35</b><span>سنة خبرة في سوق التقاوي</span></div><div class="stat"><b>+'+'10,000'+'</b><span>مزارع وموزع يثقون فينا</span></div><div class="stat"><b>14</b><span>صنف في الكتالوج</span></div></div></div></section>'
+ +'<section class="sec" style="padding-top:0"><div class="wrap"><span class="eyebrow">الكتالوج</span><h2 class="t">اكتشف مجموعتنا المميزة من أصناف البذور المستوردة</h2><div class="tiles">'+tiles+'</div></div></section>'
+ +'<section class="sec" style="background:var(--paper2);border-block:2px solid var(--ink)"><div class="wrap"><span class="eyebrow">أصناف مختارة</span><h2 class="t">الأكثر طلباً من المزارعين</h2><div class="grid" style="margin-top:20px">'+feat+'</div><p style="margin-top:26px"><a class="btn" href="#/products">كل الأصناف ←</a></p></div></section>'
+ +'<section class="sec"><div class="wrap cols"><div class="rv"><span class="eyebrow">عن سينا سيدز</span><h2 class="t">شريكك الموثوق في استيراد بذور الخضروات</h2><p class="lead">نقدم حلولاً زراعية وبذوراً متميزة لكافة محافظات مصر.</p></div><div class="rv prose"><p>تُعد شركة سينا سيدز من الشركات الرائدة والموثوقة في قطاع استيراد وتوزيع بذور الخضروات والفواكه داخل السوق المصري. نُركّز على اختيار الأصناف الأعلى جودة وملاءمة للتربة المصرية، لنوفر للمزارعين حلولاً فعّالة تُسهم في رفع معدلات الإنتاج وتحقيق نتائج زراعية متميزة. ومن خلال التزامنا بالابتكار، نعمل على دعم الزراعة المستدامة وتعزيز الأمن الغذائي في مختلف أنحاء الجمهورية.</p><ul class="ticks"><li>بذور خضروات هجين عالية الكفاءة لتعظيم الإنتاج الزراعي.</li><li>دعم كامل للمزارعين والموزعين لضمان جودة المحصول النهائي.</li><li>بذور هجين ذات جودة عالية تضمن محصولاً وفيراً ومربحاً.</li><li>شراكات محلية وعالمية لاستيراد أفضل أنواع التقاوى.</li><li>دعم فني مباشر للمزارعين لزيادة الإنتاج وتحسين الجودة.</li></ul><p style="margin-top:20px"><a class="btn line" href="#/about">اعرف أكتر عنّا</a></p></div></div></section>'
+ +'<section class="sec" style="padding-top:0"><div class="wrap"><div class="partner rv"><div class="quote" style="color:var(--paper);border-color:var(--sun)">عَيْنٌ تَرْعَى مَصالِحَنا... وَعَيْنٌ تَرْعَاكُمْ</div><p>رؤية سينا سيدز في دعم المزارع المصري بأفضل البذور.</p><a class="tag" href="#/gallery">استكشف معرضنا ←</a></div></div></section>'};
+R.about=function(){
+ var faq=[['كيف نضمن جودة بذور الخضروات التي نوفرها؟','نعتمد في سينا سيدز على كبرى الشركات العالمية لاستيراد أجود أنواع البذور، مع تطبيق رقابة صارمة لضمان النقاء الوراثي ومقاومة الآفات قبل توزيع التقاوي في السوق المصري.'],['ما هي معايير اختيار أصناف البذور الهجين لدينا؟','نختار بذور الهجين بعناية لتناسب الظروف المناخية في مصر، مع التركيز على الأصناف المقاومة للملوحة والجفاف والتي تحقق أعلى إنتاجية زراعية للفدان.'],['كيف ندعم المزارعين بعد شراء تقاوي سينا سيدز؟','نقدم استشارات فنية ودعماً ميدانياً مستمراً للمزارعين لضمان الاستخدام الأمثل للبذور واتباع أفضل الممارسات الزراعية لزيادة جودة المحاصيل.'],['لماذا يثق الوكلاء والمزارعون في بذور سينا سيدز؟','بنينا سمعتنا على مدار عقود كأفضل موزع بذور معتمد، من خلال الالتزام بمواعيد التوريد، وتوفير أصناف ذات موثوقية عالية، وتقديم حلول زراعية مبتكرة تواكب تطور القطاع.']];
+ var why=[['جودة بذور وتقاوي معتمدة','نضمن لك بذوراً نقية ووراثية خالية من الفيروسات، تم اختبارها بعناية لتحقيق أعلى معدلات الإنتاجية للفدان.'],['تطوير أصناف هجين مبتكرة','نوفر أصناف بذور هجين متطورة قادرة على مقاومة التقلبات المناخية والملوحة في الأراضي المصرية الجديدة.'],['دعم فني وإرشاد زراعي متكامل','نقدم للمزارعين برامج تسميد ووقاية مخصصة لكل صنف، لضمان الحصول على محصول زراعي عالي الجودة.']];
+ var goals=['أصناف بذور عالية الإنتاجية','الابتكار في تقنيات الاستدامة','النقاء الوراثي ومقاومة الفيروسات','تقاوي هجين مقاومة لتغير المناخ','إرشاد زراعي متخصص للمزارعين','توسيع نطاق توزيع البذور في مصر','حلول زراعية مبتكرة لدعم المزارع المصري','ممارسات زراعية مستدامة وتقنيات حديثة','أفضل موزع بذور معتمد في مصر'];
+ return head('من نحن','أفضل شركة استيراد بذور زراعية وتوزيع تقاوى الخضروات')
+ +'<section class="sec"><div class="wrap cols"><div class="prose rv"><p>تُعد شركة سينا سيدز من الأسماء البارزة والموثوقة في قطاع استيراد وتوزيع بذور الخضروات والفواكه داخل السوق المصري. نركّز على اختيار أفضل الأصناف الهجين من حيث الجودة والملاءمة للبيئة المحلية، لتقديم حلول زراعية فعالة تُسهم في رفع كفاءة الإنتاج وتحقيق نتائج استثنائية للمزارعين. ومن خلال تعاوننا مع الشركة الروسية للتهجين، نُسهم في دعم الزراعة المستدامة وتعزيز الأمن الغذائي في مصر.</p><ul class="ticks"><li>خبرة تمتد لأكثر من 35 عامًا في سوق التقاوى المصري</li><li>شراكات دولية مع كبرى شركات إنتاج البذور الروسية والعالمية</li><li>دعم فني متواصل لأكثر من 10,000 مزارع وموزع</li></ul></div><div class="rv"><div class="panel" style="margin-bottom:16px"><h3>رسالتنا</h3><p>نلتزم في سينا سيدز بتوفير بذور خضروات هجين عالية الجودة، مدروسة بعناية لتناسب ظروف الزراعة في مصر، مع تقديم دعم فني متكامل للمزارعين والموزعين. نعمل على تعزيز إنتاجية المحاصيل وجودتها، بما يحقق قيمة مستدامة لعملائنا ويساهم في دعم الأمن الغذائي في مصر.</p></div><div class="panel"><h3>رؤيتنا</h3><p>نطمح أن نكون الشريك الأول والموثوق للمزارع المصري، والخيار الأمثل للوكلاء والموزعين في قطاع التقاوى، من خلال الابتكار المستمر في أصناف البذور الهجين، وتوسيع شراكاتنا الدولية، وتقديم حلول زراعية متطورة تواكب تحديات المناخ وتحقق أعلى معدلات الإنتاجية.</p></div></div></div></section>'
+ +'<section class="sec" style="padding-top:0"><div class="wrap"><span class="eyebrow">رؤيتنا ورسالتنا في قطاع التقاوى</span><h2 class="t">أهدافنا الاستراتيجية</h2><p class="lead">توفير بذور هجين تدعم الإنتاج الزراعي المستدام. نلتزم بتوريد بذور زراعية عالية الجودة وخالية من الآفات، لمساعدة المزارع المصري على تحقيق أعلى معدلات الإنتاج وتحسين جودة المحصول النهائي.</p><ul class="ticks cols" style="grid-template-columns:1fr 1fr;margin-top:20px">'+goals.map(function(g){return '<li>'+g+'</li>'}).join('')+'</ul><p style="margin-top:12px;font-weight:600;color:var(--clay)">رواد استيراد بذور الخضروات والفاكهة الهجين في مصر · بذور هجين موثوقة وعالية الإنتاجية · خبرة تتجاوز 35 عامًا في سوق التقاوى</p></div></section>'
+ +'<section class="sec" style="background:var(--paper2);border-block:2px solid var(--ink)"><div class="wrap"><span class="eyebrow">لماذا نحن الاختيار الأول؟</span><h2 class="t">مميزات بذور الخضروات الهجين من سينا سيدز</h2><div class="why">'+why.map(function(w){return '<div class="panel rv"><h3>'+w[0]+'</h3><p>'+w[1]+'</p></div>'}).join('')+'</div><div class="stats rv" style="margin-top:28px;grid-template-columns:1fr 1fr"><div class="stat"><b>+35</b><span>سنة خبرة في سوق التقاوي</span></div><div class="stat"><b>+'+'10,000'+'</b><span>مزارع وموزع يثقون فينا</span></div></div><p class="lead" style="margin-top:20px">سينا سيدز: تأثير ملموس في تعزيز الإنتاجية الزراعية ودعم الاستدامة عبر أجود أنواع البذور.</p></div></section>'
+ +'<section class="sec"><div class="wrap"><div class="partner rv" style="margin-top:0"><span class="eyebrow" style="color:var(--sun)">شراكة استراتيجية منذ عام 2020</span><h2>الشركة الروسية لتهجين وإنتاج بذور الخضروات</h2><p>نفخر بكوننا الوكيل الحصري لأفضل تقنيات التهجين الروسية في مصر. شراكة بدأت عام 2020 وتمنح مزارعنا أصنافاً مختبرة في ظروف مشابهة لظروفنا، مع نقاء وراثي عالٍ ومقاومة قوية للأمراض.</p><span class="tag">#بذور_روسية_عالية_الجودة</span></div></div></section>'
+ +'<section class="sec" style="padding-top:0"><div class="wrap faq"><span class="eyebrow">أسئلة شائعة</span><h2 class="t">أسئلة شائعة</h2>'+faq.map(function(f,i){return '<details'+(i==0?' open':'')+'><summary>'+f[0]+'</summary><p>'+f[1]+'</p></details>'}).join('')+'<p style="margin-top:26px"><a class="btn" href="#/products">اكتشف منتجاتنا</a></p></div></section>'};
+R.ceo=function(){
+ return head('رسالة الرئيس التنفيذي','كلمة م. علي فايد')
+ +'<section class="sec"><div class="wrap ceo"><div class="rv"><div class="quote">نقود مستقبل الزراعة في مصر</div><div class="sig">م. علي فايد<small>رئيس مجلس الإدارة</small></div></div><div class="prose rv"><p>بدأنا في سينا سيدز برؤية واضحة، وسعينا منذ اليوم الأول أن نخدم قطاع الزراعة بصدق وإتقان، مستمدين قوتنا من العمل الجاد والنية الخالصة. نؤمن أن البركة تكمن في جودة البذور والتقاوي، وأن خدمة المزارع المصري مسؤولية وطنية قبل أن تكون عملاً تجارياً.</p><p>تحت قيادة م. علي فايد، نسير بخطى ثابتة نحو تطوير حلول زراعية فعالة، مدفوعة بالعلم والتجربة، ومبنية على الثقة المتبادلة مع شركائنا المزارعين. هدفنا هو تحقيق أعلى إنتاجية من خلال توفير أفضل أصناف بذور الخضروات الهجين.</p><ul class="ticks"><li>أكثر من 35 عامًا من الريادة في تطوير بذور الخضروات.</li><li>شراكات موثوقة مع كبرى شركات إنتاج التقاوي العالمية.</li><li>تركيز دائم على الجودة العالية لضمان نجاح المزارعين.</li></ul></div></div></section>'
+ +'<section class="sec" style="padding-top:0"><div class="wrap"><div class="partner rv" style="margin-top:0"><div class="quote" style="color:var(--paper);border-color:var(--sun)">عَيْنٌ تَرْعَى مَصالِحَنا... وَعَيْنٌ تَرْعَاكُمْ</div><p>رؤية سينا سيدز في دعم المزارع المصري بأفضل البذور.</p><a class="tag" href="#/gallery">استكشف معرضنا ←</a></div></div></section>'};
+R.products=function(arg){
+ var cur=arg?decodeURIComponent(arg):'all';
+ var l=cur==='all'?P:P.filter(function(p){return p.type===cur});
+ var ch=['all'].concat(CATS).map(function(k){var n=k==='all'?P.length:P.filter(function(p){return p.type===k}).length;return '<a class="chip'+(k===cur?' on':'')+'" href="#/products'+(k==='all'?'':'/'+encodeURIComponent(k))+'">'+(k==='all'?'الكل':CNAME[k])+' ('+ar(n)+')</a>'}).join('');
+ return head('أفضل أصناف بذور الخضروات الهجين وتقاوي الفاكهة المطورة','14 صنف هجين. اضغط على الصنف لتشوف المواصفات.')
+ +'<section class="sec" style="padding-top:20px"><div class="wrap"><div class="filters">'+ch+'</div><div class="grid">'+l.map(card).join('')+'</div></div></section>'};
+R.product=function(id){
+ var p=P.filter(function(x){return String(x.id)===id})[0];if(!p)return R.products();
+ var i=P.indexOf(p),pv=P[(i+P.length-1)%P.length],nx=P[(i+1)%P.length];
+ var tech=Object.keys(p.tech||{});
+ var thumbs=p.imgs.length>1?'<div class="thumbs">'+p.imgs.map(function(_,k){return '<button data-k="'+k+'" class="'+(k==0?'on':'')+'" aria-label="صورة '+ar(k+1)+'"><img loading="lazy" src="'+im(p,k)+'" alt=""></button>'}).join('')+'</div>':'';
+ var more=P.filter(function(x){return x.type===p.type&&x!==p}).slice(0,4);
+ if(more.length<4)more=more.concat(P.filter(function(x){return x.type!==p.type}).slice(0,4-more.length));
+ return '<div class="wrap"><div class="crumb"><a href="#/">الرئيسية</a> › <a href="#/products">الأصناف</a> › '+esc(p.name)+'</div><div class="pd"><div class="gal"><div class="main" id="mainimg"><img src="'+im(p)+'" alt="'+esc(p.name)+'"></div>'+thumbs+'</div><div><span class="num">'+esc(p.type)+' · رقم '+ar(p.no)+'</span><h1>'+esc(p.name)+'</h1><p class="lead" style="font-size:17px">'+esc(p.desc)+'</p><div class="panel" style="margin-top:18px"><h3>أهم المميزات</h3><ul class="ticks">'+p.points.map(function(s){return '<li>'+esc(s)+'</li>'}).join('')+'</ul></div>'
+ +(tech.length?'<div class="panel" style="margin-top:16px"><h3>المواصفات الفنية</h3><table class="spec">'+tech.map(function(k){return '<tr><td>'+esc(k)+'</td><td dir="auto">'+esc(p.tech[k])+'</td></tr>'}).join('')+'</table></div>':'')
+ +'<div class="pn"><a class="btn line" href="#/product/'+pv.id+'">→ '+esc(pv.name)+'</a><a class="btn line" href="#/product/'+nx.id+'">'+esc(nx.name)+' ←</a></div></div></div>'
+ +'<h2 class="t" style="font-size:34px">أصناف تانية ممكن تعجبك</h2><div class="grid" style="padding-bottom:50px">'+more.map(card).join('')+'</div></div>'};
+R.gallery=function(arg){
+ var cur=arg?decodeURIComponent(arg):'all';
+ var items=[];P.forEach(function(p){if(cur==='all'||p.type===cur)p.imgs.forEach(function(f,k){items.push({p:p,k:k})})});
+ window.__gal=items;
+ var ch=['all'].concat(CATS).map(function(k){return '<a class="chip'+(k===cur?' on':'')+'" href="#/gallery'+(k==='all'?'':'/'+encodeURIComponent(k))+'">'+(k==='all'?'الكل':CNAME[k])+'</a>'}).join('');
+ return head('معرض الصور','استعرض صور حقول الطماطم والبطيخ والشمام، وشاهد قوة الإنتاج وجودة الثمار لأصناف سينا سيدز الهجين.')
+ +'<section class="sec" style="padding-top:20px"><div class="wrap"><div class="filters">'+ch+'</div><div class="mas">'+items.map(function(o,i){return '<button data-i="'+i+'" aria-label="'+esc(o.p.name)+'"><img loading="lazy" src="'+im(o.p,o.k)+'" alt="'+esc(o.p.name)+'"></button>'}).join('')+'</div></div></section>'};
+R.videos=function(){
+ var t=[['مراجعة حقل طماطم قطوف','طماطم قطوف'],['يوم حقلي لشمام كهرمان','شمام كهرمان'],['نتائج زراعة كنتلوب برنسينا','كنتلوب برنسينا'],['تغطية حقلية خيار بلسم','خيار بلسم'],['شرح أصل سينا روت','سينا روت'],['جولة في مشاتل سينا سيدز',''],['حصاد بطيخ النمس الملكي','بطيخ النمس الملكي'],['ندوة إرشادية للمزارعين','']];
+ return head('الفيديوهات','تجارب وآراء المزارعين حول أصناف بذور سينا سيدز')
+ +'<section class="sec" style="padding-top:20px"><div class="wrap"><p class="lead" style="margin-bottom:24px">شاهد مراجعات فيديو حية وتجارب ميدانية لمزارعين استخدموا بذور طماطم قطوف، بطيخ النمس، وأصناف سينا سيدز الأخرى. الفيديوهات منشورة على صفحة سينا سيدز على فيسبوك.</p><div class="vids">'+t.map(function(v){return '<a class="vd rv" href="'+FB+'" target="_blank" rel="noopener"><b>'+v[0]+'</b><small>شاهد على فيسبوك</small></a>'}).join('')+'</div></div></section>'};
+R.guide=function(){
+ var g=[['دليل الخضروات','خضروات'],['دليل الشمام والبطيخ','فواكه'],['جذور التطعيم','جذر التطعيم']];
+ return head('دليل اختيار الصنف','دليل سريع يساعدك تختار الصنف المناسب.')
+ +'<section class="sec" style="padding-top:10px"><div class="wrap gd">'+g.map(function(x){return '<h3>'+x[0]+'</h3>'+P.filter(function(p){return p.type===x[1]}).map(function(p){return '<a href="#/product/'+p.id+'"><b>'+esc(p.name)+'</b><span>'+esc(p.points[0]||'')+'</span></a>'}).join('')}).join('')+'</div></section>'};
+R.contact=function(){
+ return head('تواصل معنا','عندك سؤال عن أصناف البذور الهجين أو محتاج دعم فني زراعي في مصر؟ متخصصونا في سينا سيدز جاهزين يقدموا لك الحلول اللي تحتاجها.')
+ +'<section class="sec" style="padding-top:30px"><div class="wrap"><div class="cc"><div class="panel"><h3>كلمنا مباشرة</h3><a dir="ltr" href="tel:01222206513" style="text-align:right">01222206513</a></div><div class="panel"><h3>ابعت لنا إيميل</h3><a dir="ltr" href="mailto:info@sinai-seeds.com" style="text-align:right">info@sinai-seeds.com</a><a dir="ltr" href="mailto:alifayed@sinai-seeds.com" style="text-align:right">alifayed@sinai-seeds.com</a></div><div class="panel"><h3>زور مقرنا</h3><p>مدينة السادات، الحي 11، أعلى بنك QNB</p><a href="https://www.google.com/maps/search/?api=1&query=Sinai+Seeds+Sadat+City+Menofia+Egypt" target="_blank" rel="noopener" style="color:var(--clay);font-weight:600">افتح الموقع على خرائط جوجل ←</a></div><div class="panel"><h3>فيسبوك</h3><a href="'+FB+'" target="_blank" rel="noopener" style="color:var(--clay);font-weight:600">صفحة سينا سيدز على فيسبوك ←</a></div></div></div></section>'};
+function route(){
+ var h=location.hash.replace(/^#\/?/,'')||'',parts=h.split('/'),r=parts[0]||'home';
+ if(r==='leadership')r='ceo';
+ var fn=R[r]||R.home;
+ app.innerHTML=fn(parts[1]);
+ [].forEach.call(nav.querySelectorAll('a'),function(a){a.classList.toggle('on',a.dataset.r===(r==='product'?'products':r))});
+ nav.classList.remove('open');burger.setAttribute('aria-expanded','false');
+ window.scrollTo(0,0);reveal();
 }
-function renderCartBadge(){const n=cart.reduce((a,b)=>a+b.q,0);['#cartCnt','#cartCnt2'].forEach(s=>{$(s).hidden=!n;$(s).textContent=n})}
-function toast(m){const t=$('#toast');t.textContent=m;t.hidden=false;clearTimeout(toast.t);toast.t=setTimeout(()=>t.hidden=true,1600)}
-function addItem(id,si){const p=P.find(x=>x.id==id),s=p.p[si||0];const k=cart.find(x=>x.id==id&&x.si==(si||0));k?k.q++:cart.push({id:p.id,si:si||0,q:1});save();toast('اتضافت للسلة ✓')}
-function go(v){$$('.view').forEach(e=>e.hidden=e.id!=='v-'+v);$$('.bar [data-go]').forEach(b=>b.classList.toggle('on',b.dataset.go===v));scrollTo({top:0});closeAll()}
-function closeAll(){['#scrim','#cartSheet','#prodSheet'].forEach(s=>$(s).hidden=true)}
-function openCart(){closeAll();const box=$('#cartItems');
- if(!cart.length)box.innerHTML='<p class="empty">السلة فاضية. ضيف بذورك الأول.</p>';
- else box.innerHTML=cart.map((c,i)=>{const p=P.find(x=>x.id==c.id),s=p.p[c.si];return `<div class="ci"><div class="th" style="background:${p.bg}">${art(p.i)}</div><div class="nm">${p.n}<small>${s.s} · ${fmt(s.v)}</small></div><div class="qty"><button data-q="${i}" data-d="1">+</button><b>${c.q}</b><button data-q="${i}" data-d="-1">−</button></div></div>`}).join('');
- $('#cartTot').textContent=fmt(cart.reduce((a,c)=>a+P.find(x=>x.id==c.id).p[c.si].v*c.q,0));
- $('#scrim').hidden=false;$('#cartSheet').hidden=false}
-function openProd(id){closeAll();const p=P.find(x=>x.id==id);let si=0;
- const draw=()=>{$('#prodBody').innerHTML=`<div class="pd"><div class="pd-im" style="background:${p.bg}">${art(p.i)}</div><h3>${p.n}</h3><p>${p.t}</p><div class="spec"><div>مدة النمو<b>${p.inf[0]}</b></div><div>مناسب لـ<b>${p.inf[1]}</b></div></div><b style="font-size:13px">اختار العبوة</b><div class="opts">${p.p.map((o,k)=>`<button class="opt ${k===si?'on':''}" data-o="${k}">${o.s}</button>`).join('')}</div><button class="cta full" data-pa>إضافة للطلب · ${fmt(p.p[si].v)}</button></div>`;
-  $$('#prodBody [data-o]').forEach(b=>b.onclick=()=>{si=+b.dataset.o;draw()});$('#prodBody [data-pa]').onclick=()=>{addItem(p.id,si);closeAll()}};
- draw();$('#scrim').hidden=false;$('#prodSheet').hidden=false}
-document.addEventListener('click',e=>{
- const g=e.target.closest('[data-go]');if(g){e.preventDefault();go(g.dataset.go);return}
- const c=e.target.closest('.cat');if(c){cat=c.dataset.c;render();if($('#v-home').hidden===false)go('cats');return}
- const a=e.target.closest('[data-add]');if(a){e.stopPropagation();addItem(a.dataset.add);return}
- const p=e.target.closest('.p');if(p){openProd(p.dataset.id);return}
- const q=e.target.closest('[data-q]');if(q){const i=+q.dataset.q;cart[i].q+=+q.dataset.d;if(cart[i].q<=0)cart.splice(i,1);save();openCart();return}
- if(e.target.closest('#cartTop,#cartNav'))openCart();
- if(e.target.id==='scrim'||e.target.id==='closeCart')closeAll();
+function reveal(){var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}})},{threshold:.08});[].forEach.call(document.querySelectorAll('.rv'),function(e){io.observe(e)})}
+burger.onclick=function(){var o=nav.classList.toggle('open');burger.setAttribute('aria-expanded',o)};
+var lb=document.getElementById('lb'),li=0,list=[];
+function show(i){li=(i+list.length)%list.length;var o=list[li];lb.querySelector('img').src=im(o.p,o.k);lb.querySelector('img').alt=o.p.name;lb.querySelector('figcaption').textContent=o.p.name}
+function open(l,i){list=l;lb.hidden=false;show(i)}
+lb.addEventListener('click',function(e){if(e.target.closest('.lbx')||e.target===lb)lb.hidden=true;var d=e.target.closest('[data-d]');if(d)show(li+ +d.dataset.d)});
+document.addEventListener('keydown',function(e){if(lb.hidden)return;if(e.key==='Escape')lb.hidden=true;if(e.key==='ArrowLeft')show(li+1);if(e.key==='ArrowRight')show(li-1)});
+app.addEventListener('click',function(e){
+ var b=e.target.closest('.mas button');if(b){open(window.__gal,+b.dataset.i);return}
+ var t=e.target.closest('.thumbs button');if(t){var h=location.hash.split('/')[2],p=P.filter(function(x){return String(x.id)===h})[0];document.querySelector('#mainimg img').src=im(p,+t.dataset.k);[].forEach.call(document.querySelectorAll('.thumbs button'),function(x){x.classList.toggle('on',x===t)});return}
+ if(e.target.closest('#mainimg')){var h2=location.hash.split('/')[2],p2=P.filter(function(x){return String(x.id)===h2})[0];var cur=document.querySelector('.thumbs button.on');open(p2.imgs.map(function(_,k){return{p:p2,k:k}}),cur?+cur.dataset.k:0)}
 });
-['#q','#q2'].forEach(s=>$(s).addEventListener('input',e=>{query=e.target.value.trim();render();if($('#v-cats').hidden)go('cats');$('#q2').value=query;$('#q2').focus()}));
-$('#askWa').href=`https://wa.me/${WA}?text=${encodeURIComponent('أهلاً، محتاج ترشيح صنف بذور مناسب لأرضي')}`;
-$('#checkout').onclick=()=>{if(!cart.length)return toast('السلة فاضية');
- const lines=cart.map(c=>{const p=P.find(x=>x.id==c.id),s=p.p[c.si];return `• ${p.n} (${s.s}) × ${c.q}`}).join('\n');
- const tot=cart.reduce((a,c)=>a+P.find(x=>x.id==c.id).p[c.si].v*c.q,0);
- const o=JSON.parse(localStorage.getItem('so')||'[]');o.unshift({d:new Date().toLocaleDateString('ar-EG'),n:cart.length,t:tot});localStorage.setItem('so',JSON.stringify(o));
- open(`https://wa.me/${WA}?text=${encodeURIComponent('طلب جديد من بذرة سيناء:\n'+lines+'\nالإجمالي التقريبي: '+tot+' ج.م')}`,'_blank');cart=[];save();closeAll();drawOrders()};
-function drawOrders(){const o=JSON.parse(localStorage.getItem('so')||'[]');$('#orderList').innerHTML=o.map(x=>`<div class="ci"><div class="nm">طلب بتاريخ ${x.d}<small>${x.n} صنف · ${fmt(x.t)}</small></div></div>`).join('')}
-render();renderCartBadge();drawOrders();
+window.addEventListener('hashchange',route);route();
+})();
